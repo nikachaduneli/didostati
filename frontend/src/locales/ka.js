@@ -104,7 +104,7 @@ export default {
   'Welcome to Didostati': 'კეთილი იყოს თქვენი მობრძანება Didostati-ში',
   'Thoughtfully made things for you and your home.': 'გააზრებულად შექმნილი ნივთები თქვენთვის და თქვენი სახლისთვის.',
   'Shop everything': 'ყველა პროდუქტი',
-  'Shop by category': 'კატეგორიების მიხედვით',
+  'Shop by collection': 'კოლექციების მიხედვით',
   'products': 'პროდუქტი',
   'Popular products': 'პოპულარული პროდუქტები',
   'See all': 'ყველას ნახვა',

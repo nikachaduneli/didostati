@@ -15,7 +15,7 @@ api('/products/', { params: { popular: 1 } }).then((d) => (popular.value = d))
   <HeroSlider />
 
   <section class="section">
-    <div class="section-head"><h2>{{ t('Shop by category') }}</h2></div>
+    <div class="section-head"><h2>{{ t('Shop by collection') }}</h2></div>
     <div class="cats">
       <RouterLink
           v-for="c in [...categories].sort((a, b) => a.order - b.order)"
