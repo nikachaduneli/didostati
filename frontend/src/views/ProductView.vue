@@ -106,7 +106,6 @@ function add(go) {
     <div>
       <RouterLink :to="`/category/${product.category}`" class="muted">{{ product.category_name }}</RouterLink>
       <h1>{{ product.name }}</h1>
-      <p class="big"><PriceTag :product="shownPrice" /> <span v-if="product.discount_percent && shownPrice.final_price != null" class="off">-{{ product.discount_percent }}%</span></p>
       <div class="desc" v-html="product.description"/>
 
       <div v-if="product.items?.length" class="includes card">
@@ -132,6 +131,7 @@ function add(go) {
           <option v-for="s in product.sizes" :key="s.id" :value="s">{{ s.name }}</option>
         </select>
       </div>
+      <p class="big"><PriceTag :product="shownPrice" /> <span v-if="product.discount_percent && shownPrice.final_price != null" class="off">-{{ product.discount_percent }}%</span></p>
       <p v-if="soon" class="soon-note card">{{ t('This product is coming soon and cannot be ordered yet.') }}</p>
       <template v-else>
         <div class="field qty">
@@ -170,7 +170,7 @@ function add(go) {
 .thumb:focus-visible { outline-color: var(--wine); }
 .thumb.vid::after { content: '▶'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.1rem; background: rgba(43, 26, 33, .35); }
 h1 { font-size: 3rem; margin-bottom: .3em; }
-.big { font-size: 1.6rem; margin: 0 0 20px; }
+.big { font-size: 1.6rem; margin: 4px 0 20px; }
 .off { background: var(--gold-light); color: var(--wine-deep); font-size: .85rem; font-weight: 600; padding: 2px 8px; border-radius: var(--radius); vertical-align: middle; }
 .desc { white-space: pre-line; max-width: 60ch; margin-bottom: 24px; }
 .swatches { display: flex; gap: 10px; }
