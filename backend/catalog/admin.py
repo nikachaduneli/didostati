@@ -4,7 +4,7 @@ from django.utils.safestring import mark_safe
 from django.contrib import admin, messages
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
-from .forms import DiscountForm
+from .forms import ColorChoiceField, DiscountForm
 from . import models
 
 
@@ -78,11 +78,15 @@ class ProductAdmin(admin.ModelAdmin):
     list_filter = ('category', 'status', 'is_popular', 'is_active')
     search_fields = ('name', 'description')
     readonly_fields = ('slug',)
-    filter_horizontal = ('colors',)
     inlines = [ProductSizeInline, CollectionItemInline, ProductImageInline, ProductVideoInline]
 
 
     actions = ['apply_discount']
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == 'colors':
+            kwargs['form_class'] = ColorChoiceField
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     @admin.action(description=_("Apply bulk discount to selected products"))
     def apply_discount(self, request, queryset):

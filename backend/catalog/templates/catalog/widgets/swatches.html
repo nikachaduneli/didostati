@@ -1,0 +1,3 @@
+<div class="swatch-picker"{% if widget.attrs.id %} id="{{ widget.attrs.id }}"{% endif %}>{% for group, options, index in widget.optgroups %}{% for option in options %}
+  <label class="swatch-option" for="{{ option.attrs.id }}">{% include "django/forms/widgets/input.html" with widget=option %}<span class="swatch" style="background:{{ option.label.hex }}"></span><span class="swatch-name">{{ option.label }}</span></label>{% endfor %}{% endfor %}
+</div>
