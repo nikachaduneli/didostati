@@ -21,12 +21,13 @@ class CartLineInputSerializer(serializers.Serializer):
 def price_lines(raw_lines):
     """Resolve client cart lines against the DB. Prices always come from the server.
 
-    Returns (lines, total); lines whose product is gone/inactive are dropped.
+    Returns (lines, total); lines whose product is gone/inactive/not yet for sale are dropped.
     """
     products = Product.objects.filter(
         is_active=True, pk__in=[l['product'] for l in raw_lines]
-    ).prefetch_related('images', 'colors', 'sizes', 'bundle_items__product__images',
-                         'bundle_items__product__colors', 'bundle_items__product__category')
+    ).exclude(status=Product.COMING_SOON).prefetch_related(
+        'images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
+        'bundle_items__product__colors', 'bundle_items__product__category')
     by_id = {p.pk: p for p in products}
     lines, total = [], 0
     for l in raw_lines:
@@ -48,6 +49,8 @@ def price_lines(raw_lines):
         elif product.sizes.all():
             size = product.sizes.all()[0]
         unit_price = size.final_price if size else product.final_price
+        if unit_price is None:
+            continue  # no price set: can't be sold
         line_total = unit_price * l['quantity']
         total += line_total
         lines.append({

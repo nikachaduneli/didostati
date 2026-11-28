@@ -91,19 +91,24 @@ def page_meta(path, lang, base):
         url = base + lang_path(path, lang)
         images = [absolute(i.image.url) for i in p.images.all()]
         prices = sorted({s.final_price for s in p.sizes.all()} or {p.final_price})
-        offer = {'priceCurrency': 'GEL', 'availability': 'https://schema.org/InStock', 'url': url}
-        if len(prices) > 1:
-            offer.update({'@type': 'AggregateOffer', 'lowPrice': str(prices[0]), 'highPrice': str(prices[-1]),
-                          'offerCount': len(prices)})
-        else:
-            offer.update({'@type': 'Offer', 'price': str(prices[0])})
+        prices = [x for x in prices if x is not None]
         description = plain(p.tr('description')) or p.tr('name')
         category = p.category
+        schema = {'@context': 'https://schema.org', '@type': 'Product', 'name': p.tr('name'), 'url': url,
+                  'description': description, 'image': images, 'brand': {'@type': 'Brand', 'name': 'Didostati'},
+                  'category': category.tr('name')}
+        if prices and not p.is_coming_soon:
+            offer = {'priceCurrency': 'GEL', 'availability': 'https://schema.org/InStock', 'url': url}
+            if len(prices) > 1:
+                offer.update({'@type': 'AggregateOffer', 'lowPrice': str(prices[0]), 'highPrice': str(prices[-1]),
+                              'offerCount': len(prices)})
+            else:
+                offer.update({'@type': 'Offer', 'price': str(prices[0])})
+            schema['offers'] = offer
+        title = f'{p.tr("name")} – {prices[0]} ₾' if prices and not p.is_coming_soon else p.tr('name')
         return Meta(
-            f'{p.tr("name")} – {prices[0]} ₾', description, images[0] if images else '', 'product', [
-                {'@context': 'https://schema.org', '@type': 'Product', 'name': p.tr('name'), 'url': url,
-                 'description': description, 'image': images, 'brand': {'@type': 'Brand', 'name': 'Didostati'},
-                 'category': category.tr('name'), 'offers': offer},
+            title, description, images[0] if images else '', 'product', [
+                schema,
                 crumbs((category.tr('name'), base + lang_path(f'/category/{category.slug}', lang)), (p.tr('name'), url)),
             ])
 

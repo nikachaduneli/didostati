@@ -29,6 +29,17 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = ('id', 'image', 'color')
 
 
+class ProductVideoSerializer(serializers.ModelSerializer):
+    video = serializers.SerializerMethodField()
+
+    class Meta:
+        model = models.ProductVideo
+        fields = ('id', 'video', 'color')
+
+    def get_video(self, obj):
+        return obj.video.url if obj.video else None
+
+
 class SizeSerializer(TranslatedMixin, serializers.ModelSerializer):
     price = serializers.DecimalField(max_digits=10, decimal_places=2, source='effective_price', read_only=True)
     final_price = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
@@ -50,7 +61,7 @@ class ProductListSerializer(TranslatedMixin, serializers.ModelSerializer):
     class Meta:
         model = models.Product
         fields = ('id', 'name', 'slug', 'category', 'category_name', 'price', 'discount_percent',
-                  'final_price', 'image', 'colors', 'is_popular', 'is_collection')
+                  'final_price', 'status', 'image', 'colors', 'is_popular', 'is_collection')
         translated = ('name',)
 
     def get_is_collection(self, obj):
@@ -82,12 +93,13 @@ class CollectionItemSerializer(serializers.ModelSerializer):
 
 class ProductDetailSerializer(ProductListSerializer):
     images = serializers.SerializerMethodField()
+    videos = ProductVideoSerializer(many=True, read_only=True)
     sizes = SizeSerializer(many=True, read_only=True)
     items = CollectionItemSerializer(source='bundle_items', many=True, read_only=True)
     items_total = serializers.SerializerMethodField()
 
     class Meta(ProductListSerializer.Meta):
-        fields = ProductListSerializer.Meta.fields + ('description', 'images', 'sizes', 'items', 'items_total')
+        fields = ProductListSerializer.Meta.fields + ('description', 'images', 'videos', 'sizes', 'items', 'items_total')
         translated = ('name', 'description')
 
     def get_images(self, obj):
@@ -101,4 +113,6 @@ class ProductDetailSerializer(ProductListSerializer):
     def get_items_total(self, obj):
         """Price of the contents if bought separately (lets the shop show the saving)."""
         items = obj.bundle_items.all()
-        return sum((i.product.final_price * i.quantity for i in items), 0) if items else None
+        if not items or any(i.product.final_price is None for i in items):
+            return None
+        return sum((i.product.final_price * i.quantity for i in items), 0)

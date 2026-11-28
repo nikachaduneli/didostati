@@ -44,6 +44,18 @@ class ProductImageInline(admin.TabularInline):
 
 
 
+class ProductVideoInline(admin.TabularInline):
+    model = models.ProductVideo
+    extra = 0
+    fields = ('video_display', 'video', 'color', 'order')
+    readonly_fields = ('video_display',)
+
+    @admin.display(description=_('Preview'))
+    def video_display(self, obj):
+        return format_html('<video src="{}" height="100" muted controls preload="metadata"></video>',
+                           obj.video.url) if obj.video else '-'
+
+
 class ProductSizeInline(admin.TabularInline):
     model = models.ProductSize
     extra = 0
@@ -61,13 +73,13 @@ class CollectionItemInline(admin.TabularInline):
 
 @admin.register(models.Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'discount_percent', 'is_popular', 'is_active')
-    list_editable = ('discount_percent', 'is_popular', 'is_active')
-    list_filter = ('category', 'is_popular', 'is_active')
+    list_display = ('name', 'category', 'price', 'status', 'discount_percent', 'is_popular', 'is_active')
+    list_editable = ('status', 'discount_percent', 'is_popular', 'is_active')
+    list_filter = ('category', 'status', 'is_popular', 'is_active')
     search_fields = ('name', 'description')
     readonly_fields = ('slug',)
     filter_horizontal = ('colors',)
-    inlines = [ProductSizeInline, CollectionItemInline, ProductImageInline]
+    inlines = [ProductSizeInline, CollectionItemInline, ProductImageInline, ProductVideoInline]
 
 
     actions = ['apply_discount']

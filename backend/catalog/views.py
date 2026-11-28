@@ -1,4 +1,4 @@
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q
 from rest_framework import generics
 from core.cache import CachedResponseMixin
 from . import models, serializers as s
@@ -16,12 +16,13 @@ class CategoryList(CachedResponseMixin, generics.ListAPIView):
 class ProductList(CachedResponseMixin, generics.ListAPIView):
     """Query params: category, search, popular, on_sale, min_price, max_price, ordering."""
     serializer_class = s.ProductListSerializer
-    ORDERINGS = {'newest': '-created_at', 'price_asc': 'price', 'price_desc': '-price', 'name': 'name'}
+    ORDERINGS = {'newest': '-created_at', 'price_asc': F('price').asc(nulls_last=True),
+                 'price_desc': F('price').desc(nulls_last=True), 'name': 'name'}
 
     def get_queryset(self):
         qs = models.Product.objects.filter(is_active=True).select_related('category') \
-            .prefetch_related('images', 'colors', 'sizes', 'bundle_items__product__images',
-                         'bundle_items__product__colors', 'bundle_items__product__category')
+            .prefetch_related('images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
+                          'bundle_items__product__colors', 'bundle_items__product__category')
         q = self.request.query_params
         if q.get('category'):
             qs = qs.filter(category__slug=q['category'])
@@ -53,5 +54,5 @@ class ProductDetail(CachedResponseMixin, generics.RetrieveAPIView):
     serializer_class = s.ProductDetailSerializer
     lookup_field = 'slug'
     queryset = models.Product.objects.filter(is_active=True).select_related('category') \
-        .prefetch_related('images', 'colors', 'sizes', 'bundle_items__product__images',
-                         'bundle_items__product__colors', 'bundle_items__product__category')
+        .prefetch_related('images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
+                          'bundle_items__product__colors', 'bundle_items__product__category')

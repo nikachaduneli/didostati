@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
-from django.core.validators import MaxValueValidator
+from django.core.validators import FileExtensionValidator, MaxValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
@@ -41,13 +41,20 @@ class Color(Translatable, models.Model):
 
 
 class Product(SluggedModel):
+    AVAILABLE = 'available'
+    COMING_SOON = 'coming_soon'
+    STATUS_CHOICES = [(AVAILABLE, _('Available')), (COMING_SOON, _('Coming soon'))]
+
     category = models.ForeignKey(Category, verbose_name=_('category'), on_delete=models.CASCADE,
                                  related_name='products')
     name = models.CharField(_('name'), max_length=200)
     name_ka = models.CharField(_('name (Georgian)'), max_length=200, blank=True)
     description = CKEditor5Field(_('description'), blank=True, config_name='default')
     description_ka = CKEditor5Field(_('description (Georgian)'), blank=True, config_name='default')
-    price = models.DecimalField(_('price'), max_digits=10, decimal_places=2)
+    price = models.DecimalField(_('price'), max_digits=10, decimal_places=2, null=True, blank=True,
+                                help_text=_('May be left empty only for "Coming soon" products.'))
+    status = models.CharField(_('status'), max_length=20, choices=STATUS_CHOICES, default=AVAILABLE,
+                              help_text=_('"Coming soon" products are shown with a sticker and cannot be bought.'))
     discount_percent = models.PositiveSmallIntegerField(
         _('discount percent'), default=0, validators=[MaxValueValidator(100)],
         help_text=_('0 = no discount. E.g. 20 takes 20% off the price.'))
@@ -65,12 +72,20 @@ class Product(SluggedModel):
     def __str__(self):
         return self.name
 
+    def clean(self):
+        if self.price is None and self.status != self.COMING_SOON:
+            raise ValidationError({'price': _('A price is required unless the product is "Coming soon".')})
+
+    @property
+    def is_coming_soon(self):
+        return self.status == self.COMING_SOON
+
     @property
     def is_collection(self):
         return self.bundle_items.exists()
 
     def discounted(self, price):
-        if not self.discount_percent:
+        if price is None or not self.discount_percent:
             return price
         return (price * (100 - self.discount_percent) / Decimal(100)).quantize(Decimal('0.01'))
 
@@ -146,3 +161,21 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return f'{self.product} #{self.order}'
+
+
+class ProductVideo(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='videos')
+    video = models.FileField(_('video'), upload_to='products/videos/',
+                             validators=[FileExtensionValidator(['mp4', 'webm', 'mov', 'm4v'])],
+                             help_text=_('MP4 (H.264) plays in every browser.'))
+    color = models.ForeignKey(Color, verbose_name=_('colour'), null=True, blank=True, on_delete=models.SET_NULL,
+                              help_text=_('Optional: show this video when the customer picks this colour.'))
+    order = models.PositiveIntegerField(_('position'), default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = _('product video')
+        verbose_name_plural = _('product videos')
+
+    def __str__(self):
+        return f'{self.product} video #{self.order}'
