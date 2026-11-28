@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: didostati\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 10:24+0000\n"
+"POT-Creation-Date: 2026-11-28 12:34+0000\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,233 +32,290 @@ msgstr "მომხმარებელი"
 msgid "users"
 msgstr "მომხმარებლები"
 
-#: accounts/models.py:29 shop/models.py:186
+#: accounts/models.py:29
 msgid "label"
 msgstr "სახელი"
 
-#: accounts/models.py:29 shop/models.py:186
+#: accounts/models.py:29
 msgid "e.g. Home, Work"
 msgstr "მაგ. სახლი, სამსახური"
 
-#: accounts/models.py:30 shop/models.py:187
+#: accounts/models.py:30
 msgid "default"
 msgstr "ძირითადი"
 
-#: accounts/models.py:34 core/models.py:45 shop/models.py:174
-#: shop/models.py:191
+#: accounts/models.py:34 core/models.py:45
 msgid "address"
 msgstr "მისამართი"
 
-#: accounts/models.py:35 shop/models.py:192
+#: accounts/models.py:35
 msgid "addresses"
 msgstr "მისამართები"
 
-#: catalog/admin.py:21 shop/admin.py:17
+#: accounts/serializers.py:30
+msgid "An account with this email already exists."
+msgstr "ამ ელფოსტით ანგარიში უკვე არსებობს."
+
+#: catalog/admin.py:21
 msgid "Picture"
 msgstr "სურათი"
 
-#: catalog/admin.py:30 shop/admin.py:26
+#: catalog/admin.py:30
 msgid "Swatch"
 msgstr "ნიმუში"
 
-#: catalog/admin.py:41
+#: catalog/admin.py:41 catalog/admin.py:53
 msgid "Preview"
 msgstr "გადახედვა"
 
-#: catalog/admin.py:58
+#: catalog/admin.py:70
 msgid "product in this collection"
 msgstr "პროდუქტი ამ კოლექციაში"
 
-#: catalog/admin.py:59
+#: catalog/admin.py:71
 msgid "Collection contents (leave empty for a normal product)"
 msgstr "კოლექციის შემადგენლობა (ჩვეულებრივი პროდუქტისთვის დატოვეთ ცარიელი)"
 
-#: catalog/admin.py:75
+#: catalog/admin.py:91
 msgid "Apply bulk discount to selected products"
 msgstr "შერჩეულ პროდუქტებზე ფასდაკლების დადება"
 
-#: catalog/models.py:13 catalog/models.py:30 catalog/models.py:46
-#: catalog/models.py:84 content/models.py:67 content/models.py:103
-#: shop/models.py:40 shop/models.py:58 shop/models.py:74 shop/models.py:157
+#: catalog/admin.py:106
+#, python-format
+msgid "Applied a %(discount)s%% discount to %(count)s products."
+msgstr "%(count)s პროდუქტს დაედო %(discount)s%%-იანი ფასდაკლება."
+
+#: catalog/admin.py:117
+msgid "Apply bulk discount"
+msgstr "ფასდაკლების დადება შერჩეულ პროდუქტებზე"
+
+#: catalog/forms.py:9
+msgid "Discount percentage (%)"
+msgstr "ფასდაკლება (%)"
+
+#: catalog/models.py:13 catalog/models.py:30 catalog/models.py:50
+#: catalog/models.py:101 content/models.py:67 content/models.py:103
 msgid "name"
 msgstr "სახელი"
 
-#: catalog/models.py:14 catalog/models.py:31 catalog/models.py:47
-#: catalog/models.py:85 content/models.py:104 shop/models.py:41
-#: shop/models.py:59 shop/models.py:75
+#: catalog/models.py:14 catalog/models.py:31 catalog/models.py:51
+#: catalog/models.py:102 content/models.py:104
 msgid "name (Georgian)"
 msgstr "სახელი (ქართულად)"
 
-#: catalog/models.py:15 catalog/models.py:137 content/models.py:83
-#: shop/models.py:43 shop/models.py:106
+#: catalog/models.py:15 catalog/models.py:154 content/admin.py:41
+#: content/models.py:83
 msgid "image"
 msgstr "სურათი"
 
-#: catalog/models.py:16 catalog/models.py:48 core/models.py:56
-#: shop/models.py:44 shop/models.py:77
+#: catalog/models.py:16 catalog/models.py:52 core/models.py:56
 msgid "description"
 msgstr "აღწერა"
 
-#: catalog/models.py:17 catalog/models.py:49 shop/models.py:45
-#: shop/models.py:78
+#: catalog/models.py:17 catalog/models.py:53
 msgid "description (Georgian)"
 msgstr "აღწერა (ქართულად)"
 
-#: catalog/models.py:18 catalog/models.py:88 catalog/models.py:140
-#: shop/models.py:46 shop/models.py:109
+#: catalog/models.py:18 catalog/models.py:105 catalog/models.py:157
+#: catalog/models.py:175
 msgid "position"
 msgstr "პოზიცია"
 
-#: catalog/models.py:18 shop/models.py:46
+#: catalog/models.py:18
 msgid "Lower numbers appear first."
 msgstr "რაც ნაკლებია, მით უფრო წინ გამოჩნდება."
 
-#: catalog/models.py:22 catalog/models.py:44 shop/models.py:50
-#: shop/models.py:72
+#: catalog/models.py:22 catalog/models.py:48
 msgid "category"
 msgstr "კატეგორია"
 
-#: catalog/models.py:23 shop/models.py:51
+#: catalog/models.py:23
 msgid "categories"
 msgstr "კატეგორიები"
 
-#: catalog/models.py:32 shop/models.py:60
+#: catalog/models.py:32
 msgid "hex code"
 msgstr "ჰექს კოდი"
 
-#: catalog/models.py:32 shop/models.py:60
+#: catalog/models.py:32
 msgid "e.g. #ff0000"
 msgstr "მაგ. #ff0000"
 
-#: catalog/models.py:36 catalog/models.py:138 orders/models.py:60
-#: shop/models.py:64 shop/models.py:107 shop/models.py:227
+#: catalog/models.py:36 catalog/models.py:155 catalog/models.py:173
+#: orders/models.py:60
 msgid "colour"
 msgstr "ფერი"
 
-#: catalog/models.py:37 catalog/models.py:54 shop/models.py:65
-#: shop/models.py:83
+#: catalog/models.py:37 catalog/models.py:63
 msgid "colours"
 msgstr "ფერები"
 
-#: catalog/models.py:50 catalog/models.py:86 shop/models.py:79
+#: catalog/models.py:46
+msgid "Available"
+msgstr "ხელმისაწვდომი"
+
+#: catalog/models.py:46
+msgid "Coming soon"
+msgstr "მალე"
+
+#: catalog/models.py:54 catalog/models.py:103
 msgid "price"
 msgstr "ფასი"
 
-#: catalog/models.py:52 shop/models.py:81
+#: catalog/models.py:55
+msgid "May be left empty only for \"Coming soon\" products."
+msgstr "ცარიელი შეიძლება დარჩეს მხოლოდ „მალე“ სტატუსის პროდუქტებისთვის."
+
+#: catalog/models.py:56 orders/models.py:21
+msgid "status"
+msgstr "სტატუსი"
+
+#: catalog/models.py:57
+msgid "\"Coming soon\" products are shown with a sticker and cannot be bought."
+msgstr "„მალე“ სტატუსის პროდუქტები ნაჩვენებია სტიკერით და მათი ყიდვა შეუძლებელია."
+
+#: catalog/models.py:59
 msgid "discount percent"
 msgstr "ფასდაკლება (%)"
 
-#: catalog/models.py:53 shop/models.py:82
-#, fuzzy, python-format
-#| msgid "0 = no discount. E.g. 20 takes 20% off the price."
+#. Translators: not a format string, "20%" is literal.
+#: catalog/models.py:62
+#, no-python-format
 msgid "0 = no discount. E.g. 20 takes 20% off the price."
 msgstr "0 = ფასდაკლების გარეშე. მაგ. 20 ნიშნავს 20%-იან ფასდაკლებას."
 
-#: catalog/models.py:55 shop/models.py:84
+#: catalog/models.py:64
 msgid "popular"
 msgstr "პოპულარული"
 
-#: catalog/models.py:56 shop/models.py:85
+#: catalog/models.py:65
 msgid "Show in \"Popular products\" on the main page."
 msgstr "გამოჩნდეს მთავარ გვერდზე „პოპულარული პროდუქტების“ სექციაში."
 
-#: catalog/models.py:57 content/models.py:90 content/models.py:108
-#: shop/models.py:86
+#: catalog/models.py:66 content/models.py:90 content/models.py:108
 msgid "active"
 msgstr "აქტიური"
 
-#: catalog/models.py:57 shop/models.py:86
+#: catalog/models.py:66
 msgid "Untick to hide from the shop."
 msgstr "მოხსენით მონიშვნა, რომ მაღაზიაში არ გამოჩნდეს."
 
-#: catalog/models.py:58 content/models.py:55 content/models.py:70
-#: orders/models.py:31 shop/models.py:87 shop/models.py:145 shop/models.py:160
-#: shop/models.py:212
+#: catalog/models.py:67 content/models.py:55 content/models.py:70
+#: orders/models.py:31
 msgid "created at"
 msgstr "შექმნის დრო"
 
-#: catalog/models.py:62 catalog/models.py:83 catalog/models.py:113
-#: shop/models.py:91
+#: catalog/models.py:71 catalog/models.py:100 catalog/models.py:130
 msgid "product"
 msgstr "პროდუქტი"
 
-#: catalog/models.py:63 shop/models.py:92
+#: catalog/models.py:72
 msgid "products"
 msgstr "პროდუქტები"
 
-#: catalog/models.py:84
+#: catalog/models.py:79
+msgid "A price is required unless the product is \"Coming soon\"."
+msgstr "ფასი სავალდებულოა, თუ პროდუქტს არ აქვს „მალე“ სტატუსი."
+
+#: catalog/models.py:101
 msgid "e.g. S, M, L or 30x40 cm"
 msgstr "მაგ. S, M, L ან 30x40 სმ"
 
-#: catalog/models.py:87
+#: catalog/models.py:104
 msgid "Leave empty to use the product's price."
 msgstr "დატოვეთ ცარიელი პროდუქტის ფასის გამოსაყენებლად."
 
-#: catalog/models.py:93 orders/models.py:61
+#: catalog/models.py:110 orders/models.py:61
 msgid "size"
 msgstr "ზომა"
 
-#: catalog/models.py:94
+#: catalog/models.py:111
 msgid "sizes"
 msgstr "ზომები"
 
-#: catalog/models.py:111
+#: catalog/models.py:128
 msgid "collection"
 msgstr "კოლექცია"
 
-#: catalog/models.py:115 orders/models.py:63 shop/models.py:229
+#: catalog/models.py:132 orders/models.py:63
 msgid "quantity"
 msgstr "რაოდენობა"
 
-#: catalog/models.py:119
+#: catalog/models.py:136
 msgid "collection item"
 msgstr "კოლექციის ელემენტი"
 
-#: catalog/models.py:120
+#: catalog/models.py:137
 msgid "collection items"
 msgstr "კოლექციის ელემენტები"
 
-#: catalog/models.py:128
+#: catalog/models.py:145
 msgid "A collection cannot contain itself."
 msgstr "კოლექცია თავის თავს ვერ შეიცავს."
 
-#: catalog/models.py:130
+#: catalog/models.py:147
 msgid "A collection cannot contain another collection."
 msgstr "კოლექცია სხვა კოლექციას ვერ შეიცავს."
 
-#: catalog/models.py:132
+#: catalog/models.py:149
 msgid "This product is already part of a collection."
 msgstr "ეს პროდუქტი უკვე შედის კოლექციაში."
 
-#: catalog/models.py:139 shop/models.py:108
+#: catalog/models.py:156
 msgid "Optional: show this picture when the customer picks this colour."
-msgstr ""
-"არასავალდებულო: ეს სურათი გამოჩნდება, როცა მომხმარებელი ამ ფერს აირჩევს."
+msgstr "არასავალდებულო: ეს სურათი გამოჩნდება, როცა მომხმარებელი ამ ფერს აირჩევს."
 
-#: catalog/models.py:144 shop/models.py:113
+#: catalog/models.py:161
 msgid "product image"
 msgstr "პროდუქტის სურათი"
 
-#: catalog/models.py:145 shop/models.py:114
+#: catalog/models.py:162
 msgid "product images"
 msgstr "პროდუქტის სურათები"
+
+#: catalog/models.py:170
+msgid "video"
+msgstr "ვიდეო"
+
+#: catalog/models.py:172
+msgid "MP4 (H.264) plays in every browser."
+msgstr "MP4 (H.264) ყველა ბრაუზერში იკვრება."
+
+#: catalog/models.py:174
+msgid "Optional: show this video when the customer picks this colour."
+msgstr "არასავალდებულო: ეს ვიდეო გამოჩნდება, როცა მომხმარებელი ამ ფერს აირჩევს."
+
+#: catalog/models.py:179
+msgid "product video"
+msgstr "პროდუქტის ვიდეო"
+
+#: catalog/models.py:180
+msgid "product videos"
+msgstr "პროდუქტის ვიდეოები"
+
+#: catalog/templates/admin/apply_discount.html:5
+msgid "Apply a bulk discount to the selected products:"
+msgstr "შერჩეულ პროდუქტებზე ფასდაკლების დადება:"
+
+#: catalog/templates/admin/apply_discount.html:18
+msgid "Apply discount"
+msgstr "ფასდაკლების გამოყენება"
+
+#: content/admin.py:45
+msgid "preview"
+msgstr "გადახედვა"
 
 #: content/admin.py:59 content/models.py:105
 msgid "logo"
 msgstr "ლოგო"
 
-#: content/models.py:14 core/models.py:22 shop/models.py:42 shop/models.py:76
-#: shop/models.py:119 shop/models.py:138
+#: content/models.py:14 core/models.py:22
 msgid "slug"
 msgstr "სლაგი"
 
 #: content/models.py:14
-msgid ""
-"Part of the address: /page/<slug>. \"about\" and \"contact\" get /about and /"
-"contact."
-msgstr ""
-"მისამართის ნაწილი: /page/<slug>. \"about\" და \"contact\" იღებენ /about და /"
-"contact მისამართებს."
+msgid "Part of the address: /page/<slug>. \"about\" and \"contact\" get /about and /contact."
+msgstr "მისამართის ნაწილი: /page/<slug>. \"about\" და \"contact\" იღებენ /about და /contact მისამართებს."
 
 #: content/models.py:16
 msgid "parent page"
@@ -273,40 +330,34 @@ msgid "show in menu"
 msgstr "მენიუში ჩვენება"
 
 #: content/models.py:18
-#, fuzzy
-#| msgid "order"
 msgid "ordering"
 msgstr "რიგითობა"
 
 #: content/models.py:19 content/models.py:47 content/models.py:84
-#: shop/models.py:120 shop/models.py:136
 msgid "title"
 msgstr "სათაური"
 
 #: content/models.py:20 content/models.py:48 content/models.py:85
-#: shop/models.py:121 shop/models.py:137
 msgid "title (Georgian)"
 msgstr "სათაური (ქართულად)"
 
-#: content/models.py:21 content/models.py:52 shop/models.py:122
-#: shop/models.py:142
+#: content/models.py:21 content/models.py:52
 msgid "content"
 msgstr "შინაარსი"
 
-#: content/models.py:22 content/models.py:53 shop/models.py:123
-#: shop/models.py:143
+#: content/models.py:22 content/models.py:53
 msgid "content (Georgian)"
 msgstr "შინაარსი (ქართულად)"
 
-#: content/models.py:23 shop/models.py:124
+#: content/models.py:23
 msgid "updated at"
 msgstr "განახლების დრო"
 
-#: content/models.py:27 shop/models.py:127
+#: content/models.py:27
 msgid "page"
 msgstr "გვერდი"
 
-#: content/models.py:28 shop/models.py:128
+#: content/models.py:28
 msgid "pages"
 msgstr "გვერდები"
 
@@ -318,48 +369,47 @@ msgstr "აირჩიეთ ზედა დონის გვერდი."
 msgid "This page has subpages, so it cannot go under another page."
 msgstr "ამ გვერდს აქვს ქვეგვერდები, ამიტომ სხვა გვერდის ქვეშ ვერ მოთავსდება."
 
-#: content/models.py:49 shop/models.py:139
+#: content/models.py:49
 msgid "cover image"
 msgstr "ყდის სურათი"
 
-#: content/models.py:50 shop/models.py:140
+#: content/models.py:50
 msgid "excerpt"
 msgstr "მოკლე აღწერა"
 
-#: content/models.py:50 shop/models.py:140
+#: content/models.py:50
 msgid "Short teaser shown on cards."
 msgstr "მოკლე ტექსტი, რომელიც ბარათებზე ჩანს."
 
-#: content/models.py:51 shop/models.py:141
+#: content/models.py:51
 msgid "excerpt (Georgian)"
 msgstr "მოკლე აღწერა (ქართულად)"
 
-#: content/models.py:54 shop/models.py:144
+#: content/models.py:54
 msgid "published"
 msgstr "გამოქვეყნებული"
 
-#: content/models.py:59 shop/models.py:149
+#: content/models.py:59
 msgid "blog post"
 msgstr "ბლოგის პოსტი"
 
-#: content/models.py:60 shop/models.py:150
+#: content/models.py:60
 msgid "blog posts"
 msgstr "ბლოგის პოსტები"
 
-#: content/models.py:68 orders/models.py:19 shop/models.py:158
-#: shop/models.py:208
+#: content/models.py:68 orders/models.py:19
 msgid "email"
 msgstr "ელფოსტა"
 
-#: content/models.py:69 shop/models.py:159
+#: content/models.py:69
 msgid "message"
 msgstr "შეტყობინება"
 
-#: content/models.py:74 shop/models.py:164
+#: content/models.py:74
 msgid "contact message"
 msgstr "შეტყობინება კონტაქტიდან"
 
-#: content/models.py:75 shop/models.py:165
+#: content/models.py:75
 msgid "contact messages"
 msgstr "შეტყობინებები კონტაქტიდან"
 
@@ -384,7 +434,6 @@ msgid "Optional, e.g. /shop or https://..."
 msgstr "არასავალდებულო, მაგ. /shop ან https://..."
 
 #: content/models.py:89 content/models.py:107 orders/models.py:35
-#: shop/models.py:216
 msgid "order"
 msgstr "შეკვეთა"
 
@@ -408,27 +457,35 @@ msgstr "პარტნიორი"
 msgid "partners"
 msgstr "პარტნიორები"
 
-#: core/models.py:43 shop/models.py:172
+#: core/admin.py:13 core/models.py:58
+msgid "value"
+msgstr "მნიშვნელობა"
+
+#: core/admin.py:17
+msgid "settings.py default"
+msgstr "ნაგულისხმევი (settings.py)"
+
+#: core/models.py:43
 msgid "full name"
 msgstr "სრული სახელი"
 
-#: core/models.py:44 shop/models.py:173
+#: core/models.py:44
 msgid "phone"
 msgstr "ტელეფონი"
 
-#: core/models.py:46 shop/models.py:175
+#: core/models.py:46
 msgid "address 2"
 msgstr "მისამართი 2"
 
-#: core/models.py:47 shop/models.py:176
+#: core/models.py:47
 msgid "city"
 msgstr "ქალაქი"
 
-#: core/models.py:48 shop/models.py:177
+#: core/models.py:48
 msgid "postal code"
 msgstr "საფოსტო ინდექსი"
 
-#: core/models.py:49 shop/models.py:178
+#: core/models.py:49
 msgid "country"
 msgstr "ქვეყანა"
 
@@ -437,14 +494,8 @@ msgid "key"
 msgstr "გასაღები"
 
 #: core/models.py:58
-msgid "value"
-msgstr "მნიშვნელობა"
-
-#: core/models.py:58
-#, fuzzy
-#| msgid "Leave empty to use the product's price."
 msgid "Leave empty to use the default from settings.py."
-msgstr "დატოვეთ ცარიელი ნაგულისხმევი მნიშველობის გამოსაყენებლად."
+msgstr "დატოვეთ ცარიელი, რომ გამოყენებული იყოს ნაგულისხმევი მნიშვნელობა settings.py-დან."
 
 #: core/models.py:62
 msgid "config"
@@ -464,7 +515,7 @@ msgstr "შეკვეთა"
 
 #: orders/admin.py:32
 msgid "Payment"
-msgstr ""
+msgstr "გადახდა"
 
 #: orders/admin.py:33
 msgid "Customer"
@@ -535,9 +586,7 @@ msgstr "გამარჯობა, %(name)s!"
 
 #: orders/emails.py:81
 #, python-format
-msgid ""
-"Thank you for your order! We have received order %(number)s and will contact "
-"you soon."
+msgid "Thank you for your order! We have received order %(number)s and will contact you soon."
 msgstr "გმადლობთ შეკვეთისთვის! თქვენი შეკვეთა %(number)s მიღებულია და მალე დაგიკავშირდებით."
 
 #: orders/emails.py:86
@@ -549,23 +598,23 @@ msgstr "მიწოდების მისამართი:"
 msgid "Your order %(number)s"
 msgstr "თქვენი შეკვეთა %(number)s"
 
-#: orders/models.py:13 shop/models.py:204
+#: orders/models.py:13
 msgid "New"
 msgstr "ახალი"
 
-#: orders/models.py:13 shop/models.py:204
+#: orders/models.py:13
 msgid "Processing"
 msgstr "მუშავდება"
 
-#: orders/models.py:13 shop/models.py:204
+#: orders/models.py:13
 msgid "Shipped"
 msgstr "გაგზავნილია"
 
-#: orders/models.py:14 shop/models.py:205
+#: orders/models.py:14
 msgid "Delivered"
 msgstr "მიტანილია"
 
-#: orders/models.py:14 shop/models.py:205
+#: orders/models.py:14
 msgid "Cancelled"
 msgstr "გაუქმებულია"
 
@@ -577,13 +626,9 @@ msgstr "შეკვეთის ნომერი"
 msgid "Reference shown to the customer, e.g. DS-261024-48213."
 msgstr "მომხმარებლისთვის ნაჩვენები ნომერი, მაგ. DS-261024-48213."
 
-#: orders/models.py:20 shop/models.py:209
+#: orders/models.py:20
 msgid "note"
 msgstr "შენიშვნა"
-
-#: orders/models.py:21 shop/models.py:210
-msgid "status"
-msgstr "სტატუსი"
 
 #: orders/models.py:22
 msgid "Awaiting payment"
@@ -621,38 +666,60 @@ msgstr "ენა"
 msgid "Site language the customer ordered in."
 msgstr "საიტის ენა, რომელზეც მომხმარებელმა შეკვეთა გააკეთა."
 
-#: orders/models.py:30 shop/models.py:211
+#: orders/models.py:30
 msgid "total"
 msgstr "ჯამი"
 
-#: orders/models.py:36 shop/models.py:217
+#: orders/models.py:36
 msgid "orders"
 msgstr "შეკვეთები"
 
-#: orders/models.py:59 shop/models.py:226
+#: orders/models.py:59
 msgid "product name"
 msgstr "პროდუქტის სახელი"
 
-#: orders/models.py:62 shop/models.py:228
+#: orders/models.py:62
 msgid "unit price"
 msgstr "ერთეულის ფასი"
 
-#: orders/models.py:66 shop/models.py:232
+#: orders/models.py:66
 msgid "order item"
 msgstr "შეკვეთის პროდუქტი"
 
-#: orders/models.py:67 shop/models.py:233
+#: orders/models.py:67
 msgid "order items"
 msgstr "შეკვეთის პროდუქტები"
 
-#: shop/admin.py:7 templates/admin/base_site.html:68
-msgid "Didostati administration"
-msgstr "დიდოსტატი — ადმინისტრირება"
+#: orders/serializers.py:42
+#, python-format
+msgid "Invalid colour for %(product)s."
+msgstr "არასწორი ფერი პროდუქტისთვის: %(product)s."
 
-#: shop/models.py:119
-msgid "\"about\" and \"contact\" are used by the menu."
-msgstr "„about“ და „contact“ გამოიყენება მენიუში."
+#: orders/serializers.py:49
+#, python-format
+msgid "Invalid size for %(product)s."
+msgstr "არასწორი ზომა პროდუქტისთვის: %(product)s."
+
+#: orders/serializers.py:90
+msgid "Your cart is empty."
+msgstr "თქვენი კალათა ცარიელია."
+
+#: orders/serializers.py:98 orders/serializers.py:103
+msgid "Choose a payment method."
+msgstr "აირჩიეთ გადახდის მეთოდი."
+
+#: orders/serializers.py:112
+msgid "None of the products are available any more."
+msgstr "არცერთი პროდუქტი აღარ არის ხელმისაწვდომი."
+
+#: orders/views.py:35
+msgid "Pay on delivery"
+msgstr "გადახდა მიტანისას"
 
 #: templates/admin/base_site.html:4
 msgid "Django site admin"
 msgstr "Django საიტის ადმინისტრირება"
+
+#: templates/admin/base_site.html:68
+msgid "Didostati administration"
+msgstr "დიდოსტატი — ადმინისტრირება"

@@ -1,7 +1,8 @@
 {% extends "admin/base_site.html" %}
+{% load i18n %}
 
 {% block content %}
-    <p>Apply a bulk discount to the selected products:</p>
+    <p>{% translate "Apply a bulk discount to the selected products:" %}</p>
 
     <form action="" method="post">
         {% csrf_token %}
@@ -14,6 +15,6 @@
             <input type="hidden" name="_selected_action" value="{{ obj.pk }}">
         {% endfor %}
 
-        <input type="submit" name="apply" value="Apply Discount" class="default" />
+        <input type="submit" name="apply" value="{% translate 'Apply discount' %}" class="default" />
     </form>
 {% endblock %}

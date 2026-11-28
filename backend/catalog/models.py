@@ -57,6 +57,8 @@ class Product(SluggedModel):
                               help_text=_('"Coming soon" products are shown with a sticker and cannot be bought.'))
     discount_percent = models.PositiveSmallIntegerField(
         _('discount percent'), default=0, validators=[MaxValueValidator(100)],
+        # Translators: not a format string, "20%" is literal.
+        # xgettext:no-python-format
         help_text=_('0 = no discount. E.g. 20 takes 20% off the price.'))
     colors = models.ManyToManyField(Color, verbose_name=_('colours'), blank=True, related_name='products')
     is_popular = models.BooleanField(_('popular'), default=False,

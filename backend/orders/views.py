@@ -1,6 +1,7 @@
 import json
 import logging
 
+from django.utils.translation import gettext as _
 from rest_framework import permissions, status, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -31,7 +32,7 @@ class PaymentMethods(APIView):
     def get(self, request):
         methods = [{'key': g.key, 'label': g.label} for g in payments.enabled_gateways()]
         if config.get('PAYMENT_CASH_ON_DELIVERY'):
-            methods.append({'key': 'cod', 'label': 'Pay on delivery'})
+            methods.append({'key': 'cod', 'label': _('Pay on delivery')})
         return Response(methods)
 
 

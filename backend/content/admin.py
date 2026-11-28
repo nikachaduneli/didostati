@@ -38,11 +38,11 @@ class SlideAdmin(admin.ModelAdmin):
     list_editable = ('order', 'is_active')
     readonly_fields = ('preview_large',)
 
-    @admin.display(description='image')
+    @admin.display(description=_('image'))
     def preview(self, obj):
         return format_html('<img src="{}" style="height:60px;border-radius:6px">', obj.image.url) if obj.image else '-'
 
-    @admin.display(description='preview')
+    @admin.display(description=_('preview'))
     def preview_large(self, obj):
         return format_html('<img src="{}" style="max-width:600px;width:100%;border-radius:8px">', obj.image.url) if obj.image else '-'
 

@@ -40,4 +40,4 @@ class Address(AddressFields):
             Address.objects.filter(user=self.user).exclude(pk=self.pk).update(is_default=False)
 
     def __str__(self):
-        return f'{self.label or "Address"} – {self.full_name}'
+        return f'{self.label or _("Address")} – {self.full_name}'

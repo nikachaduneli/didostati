@@ -1,8 +1,8 @@
-import { lang } from './i18n'
+import { lang, t } from './i18n'
 
 export class ApiError extends Error {
   constructor(data, status) {
-    super(typeof data?.detail === 'string' ? data.detail : 'Request failed')
+    super(typeof data?.detail === 'string' ? data.detail : t('Request failed'))
     this.data = data
     this.status = status
   }

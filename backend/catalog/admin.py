@@ -99,7 +99,8 @@ class ProductAdmin(admin.ModelAdmin):
 
                 self.message_user(
                     request,
-                    f"Successfully applied {discount}% discount to {updated_count} products.",
+                    _('Applied a %(discount)s%% discount to %(count)s products.') % {
+                        'discount': discount, 'count': updated_count},
                     messages.SUCCESS
                 )
                 return HttpResponseRedirect(request.get_full_path())
@@ -109,5 +110,5 @@ class ProductAdmin(admin.ModelAdmin):
         return render(
             request,
             'admin/apply_discount.html',
-            context={'form': form, 'queryset': queryset, 'title': 'Apply Bulk Discount'}
+            context={'form': form, 'queryset': queryset, 'title': _('Apply bulk discount')}
         )

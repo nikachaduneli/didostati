@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import transaction
 from django.utils import translation
+from django.utils.translation import gettext as _
 
 from rest_framework import serializers
 
@@ -38,14 +39,14 @@ def price_lines(raw_lines):
         if l.get('color'):
             color = next((c for c in product.colors.all() if c.pk == l['color']), None)
             if color is None:
-                raise serializers.ValidationError(f'Invalid colour for {product.name}.')
+                raise serializers.ValidationError(_('Invalid colour for %(product)s.') % {'product': product.tr('name')})
         elif product.colors.all():
             color = product.colors.all()[0]
         size = None
         if l.get('size'):
             size = next((x for x in product.sizes.all() if x.pk == l['size']), None)
             if size is None:
-                raise serializers.ValidationError(f'Invalid size for {product.name}.')
+                raise serializers.ValidationError(_('Invalid size for %(product)s.') % {'product': product.tr('name')})
         elif product.sizes.all():
             size = product.sizes.all()[0]
         unit_price = size.final_price if size else product.final_price
@@ -86,7 +87,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
     def validate_lines(self, value):
         if not value:
-            raise serializers.ValidationError('Your cart is empty.')
+            raise serializers.ValidationError(_('Your cart is empty.'))
         return value
 
     def validate_provider(self, value):
@@ -94,12 +95,12 @@ class OrderSerializer(serializers.ModelSerializer):
         if config.get('PAYMENT_CASH_ON_DELIVERY'):
             allowed.add('cod')
         if value not in allowed:
-            raise serializers.ValidationError('Choose a payment method.')
+            raise serializers.ValidationError(_('Choose a payment method.'))
         return value
 
     def validate(self, attrs):
         if 'provider' not in attrs:
-            raise serializers.ValidationError({'provider': 'Choose a payment method.'})
+            raise serializers.ValidationError({'provider': _('Choose a payment method.')})
         return attrs
 
     @transaction.atomic
@@ -108,7 +109,7 @@ class OrderSerializer(serializers.ModelSerializer):
         raw = validated.pop('lines')
         priced, total = price_lines(raw)
         if not priced:
-            raise serializers.ValidationError({'lines': 'None of the products are available any more.'})
+            raise serializers.ValidationError({'lines': _('None of the products are available any more.')})
         request = self.context['request']
         user = request.user if request.user.is_authenticated else None
         lang = (translation.get_language() or '').split('-')[0]

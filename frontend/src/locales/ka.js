@@ -158,4 +158,5 @@ export default {
   'Coming soon': 'მალე',
   'This product is coming soon and cannot be ordered yet.': 'ეს პროდუქტი მალე გამოჩნდება და ჯერ ვერ შეუკვეთავთ.',
   'Video': 'ვიდეო',
+  'Request failed': 'მოთხოვნა ვერ შესრულდა',
 }
