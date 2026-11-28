@@ -18,6 +18,7 @@
   --card: #fffdfc;
   --plate: #f0e7e4;        /* behind product pictures while they load */
   --on-wine: #f8f3f1;
+  --ribbon: #a3365b;        /* "Coming soon" band: a lighter wine so it stands out on pictures */
   --sale: var(--wine);
   --radius: 4px;
   --max: 1200px;

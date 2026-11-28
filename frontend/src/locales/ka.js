@@ -155,4 +155,6 @@ export default {
   'Buy now': 'ყიდვა ახლავე',
   'Search ': 'ძიება ',
   'Thank you': 'გმადლობთ',
+  'Coming soon': 'მალე',
+  'This product is coming soon and cannot be ordered yet.': 'ეს პროდუქტი მალე გამოჩნდება და ჯერ ვერ შეუკვეთავთ.',
 }

@@ -1,7 +1,9 @@
 <script setup>
+import { computed } from 'vue'
 import { t } from '../i18n'
 import PriceTag from './PriceTag.vue'
-defineProps({ product: Object })
+const props = defineProps({ product: Object })
+const soon = computed(() => props.product.status === 'coming_soon')
 </script>
 
 <template>
@@ -9,7 +11,8 @@ defineProps({ product: Object })
     <div class="pic">
       <img v-if="product.image" :src="product.image" :alt="product.name" loading="lazy" />
       <span v-if="product.is_collection" class="tag coll">{{ t('Collection') }}</span>
-      <span v-if="product.discount_percent" class="tag">-{{ product.discount_percent }}%</span>
+      <span v-if="product.discount_percent && !soon" class="tag">-{{ product.discount_percent }}%</span>
+      <span v-if="soon" class="ribbon">{{ t('Coming soon') }}</span>
     </div>
     <div class="info">
       <small class="muted">{{ product.category_name }}</small>
@@ -32,6 +35,8 @@ defineProps({ product: Object })
 .card-p:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .tag { position: absolute; top: 10px; left: 10px; background: var(--gold-light); color: var(--wine-deep); font-size: .8rem; font-weight: 600; padding: 2px 8px; border-radius: var(--radius); font-variant-numeric: tabular-nums; }
 .tag.coll { background: var(--wine); color: var(--on-wine); left: auto; right: 10px; }
+/* diagonal band across the top-left corner, same as on the product page */
+.ribbon { position: absolute; top: 16px; left: -40px; width: 160px; transform: rotate(-45deg); text-align: center; background: var(--ribbon); color: var(--on-wine); border-block: 2px solid var(--gold-light); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 0; box-shadow: 0 2px 6px rgba(43, 26, 33, .25); pointer-events: none; }
 .info { padding-top: 12px; }
 small { font-size: .85rem; }
 h3 { font-size: 1.3rem; margin: 0 0 6px; }
@@ -41,6 +46,7 @@ h3 { font-size: 1.3rem; margin: 0 0 6px; }
 @media (max-width: 600px) {
   h3 { font-size: 1.1rem; }
   .tag { top: 6px; left: 6px; font-size: .72rem; }
+  .ribbon { top: 11px; left: -34px; width: 124px; font-size: .58rem; padding: 3px 0; }
   .row { flex-wrap: wrap; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } }

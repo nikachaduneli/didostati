@@ -34,6 +34,7 @@ const gallery = computed(() => {
   return mine.length ? mine : imgs
 })
 const shown = computed(() => gallery.value[active.value]?.image || product.value?.image)
+const soon = computed(() => product.value?.status === 'coming_soon')
 
 // Price of the chosen size (sizes without their own price inherit the product's).
 const shownPrice = computed(() => {
@@ -80,6 +81,7 @@ function add(go) {
       <Transition name="glow"><img v-if="shown" :key="shown" :src="shown" class="glow" alt="" aria-hidden="true" /></Transition>
       <div class="main" tabindex="0" @keydown.left="go(active - 1)" @keydown.right="go(active + 1)" @touchstart.passive="touchStart" @touchend="touchEnd">
         <img v-if="shown" :src="shown" :alt="product.name" />
+        <span v-if="soon" class="soon">{{ t('Coming soon') }}</span>
         <template v-if="gallery.length > 1">
           <button type="button" class="nav prev" :aria-label="t('Previous image')" @click="go(active - 1)">‹</button>
           <button type="button" class="nav next" :aria-label="t('Next image')" @click="go(active + 1)">›</button>
@@ -94,7 +96,7 @@ function add(go) {
     <div>
       <RouterLink :to="`/category/${product.category}`" class="muted">{{ product.category_name }}</RouterLink>
       <h1>{{ product.name }}</h1>
-      <p class="big"><PriceTag :product="shownPrice" /> <span v-if="product.discount_percent" class="off">-{{ product.discount_percent }}%</span></p>
+      <p class="big"><PriceTag :product="shownPrice" /> <span v-if="product.discount_percent && shownPrice.final_price != null" class="off">-{{ product.discount_percent }}%</span></p>
       <div class="desc" v-html="product.description"/>
 
       <div v-if="product.items?.length" class="includes card">
@@ -103,7 +105,7 @@ function add(go) {
           <img v-if="i.product.image" :src="i.product.image" :alt="i.product.name" />
           <span>{{ i.quantity }} × {{ i.product.name }}</span>
         </RouterLink>
-        <small v-if="product.items_total > product.final_price" class="muted">
+        <small v-if="product.items_total != null && product.final_price != null && Number(product.items_total) > Number(product.final_price)" class="muted">
           {{ t('Bought separately: {n}', { n: money(product.items_total) }) }}
         </small>
       </div>
@@ -120,14 +122,17 @@ function add(go) {
           <option v-for="s in product.sizes" :key="s.id" :value="s">{{ s.name }}</option>
         </select>
       </div>
-      <div class="field qty">
-        <label for="q">{{ t('Quantity') }}</label>
-        <input id="q" v-model.number="quantity" type="number" min="1" max="99" />
-      </div>
-      <div class="actions">
-        <button class="btn" @click="add(false)">{{ added ? t('✓ Added') : t('Add to cart') }}</button>
-        <button class="btn ghost" @click="add(true)">{{ t('Buy now') }}</button>
-      </div>
+      <p v-if="soon" class="soon-note card">{{ t('This product is coming soon and cannot be ordered yet.') }}</p>
+      <template v-else>
+        <div class="field qty">
+          <label for="q">{{ t('Quantity') }}</label>
+          <input id="q" v-model.number="quantity" type="number" min="1" max="99" />
+        </div>
+        <div class="actions">
+          <button class="btn" @click="add(false)">{{ added ? t('✓ Added') : t('Add to cart') }}</button>
+          <button class="btn ghost" @click="add(true)">{{ t('Buy now') }}</button>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -141,6 +146,8 @@ function add(go) {
 @media (prefers-reduced-motion: reduce) { .glow-enter-active, .glow-leave-active { transition: none; } }
 .main { position: relative; aspect-ratio: 1; background: var(--plate); border-radius: var(--radius); overflow: hidden; }
 .main img { width: 100%; height: 100%; object-fit: cover; }
+.soon { position: absolute; top: 26px; left: -50px; transform: rotate(-45deg); width: 210px; text-align: center; background: var(--ribbon); color: var(--on-wine); border-block: 2px solid var(--gold-light); box-shadow: 0 2px 8px rgba(43, 26, 33, .3); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 0; pointer-events: none; }
+.soon-note { margin: 0 0 24px; padding: 14px 18px; border-left: 3px solid var(--gold); }
 .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 253, 252, .9); color: var(--wine); font-size: 1.6rem; line-height: 1; padding: 0 0 3px; cursor: pointer; }
 .nav:hover { background: var(--card); }
 .prev { left: 10px; } .next { right: 10px; }
