@@ -28,7 +28,7 @@ class Page(Translatable, models.Model):
         verbose_name_plural = _('pages')
 
     def __str__(self):
-        return f'{self.parent} › {self.title}' if self.parent_id else self.title
+        return f'{self.parent} › {self.tr("title")}' if self.parent_id else self.tr('title')
 
     @property
     def path(self):
@@ -60,7 +60,7 @@ class Blog(SluggedModel):
         verbose_name_plural = _('blog posts')
 
     def __str__(self):
-        return self.title
+        return self.tr('title')
 
 
 class ContactMessage(models.Model):
@@ -95,7 +95,7 @@ class Slide(Translatable, models.Model):
         verbose_name_plural = _('slides')
 
     def __str__(self):
-        return self.title or f'Slide {self.pk}'
+        return self.tr('title') or f'Slide {self.pk}'
 
 
 class Partner(Translatable, models.Model):
@@ -113,4 +113,4 @@ class Partner(Translatable, models.Model):
         verbose_name_plural = _('partners')
 
     def __str__(self):
-        return self.name
+        return self.tr('name')

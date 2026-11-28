@@ -23,7 +23,7 @@ class Category(SluggedModel):
         verbose_name_plural = _('categories')
 
     def __str__(self):
-        return self.name
+        return self.tr('name')
 
 
 class Color(Translatable, models.Model):
@@ -37,7 +37,7 @@ class Color(Translatable, models.Model):
         verbose_name_plural = _('colours')
 
     def __str__(self):
-        return self.name
+        return self.tr('name')
 
 
 class Product(SluggedModel):
@@ -72,7 +72,7 @@ class Product(SluggedModel):
         verbose_name_plural = _('products')
 
     def __str__(self):
-        return self.name
+        return self.tr('name')
 
     def clean(self):
         if self.price is None and self.status != self.COMING_SOON:
@@ -111,7 +111,7 @@ class ProductSize(Translatable, models.Model):
         verbose_name_plural = _('sizes')
 
     def __str__(self):
-        return self.name
+        return self.tr('name')
 
     @property
     def effective_price(self):

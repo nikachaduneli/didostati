@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
+from core.admin import translated
 from . import models
 
 
@@ -20,7 +21,7 @@ class PageAdmin(admin.ModelAdmin):
 
 @admin.register(models.Blog)
 class BlogAdmin(admin.ModelAdmin):
-    list_display = ('title', 'slug', 'is_published', 'created_at')
+    list_display = (translated(models.Blog, 'title'), 'slug', 'is_published', 'created_at')
     list_filter = ('is_published',)
     readonly_fields = ('slug',)
 
@@ -50,10 +51,13 @@ class SlideAdmin(admin.ModelAdmin):
 
 
 
+partner_name = translated(models.Partner, 'name')
+
+
 @admin.register(models.Partner)
 class PartnerAdmin(admin.ModelAdmin):
-    list_display = ('logo_preview', 'name', 'link', 'order', 'is_active')
-    list_display_links = ('logo_preview', 'name')
+    list_display = ('logo_preview', partner_name, 'link', 'order', 'is_active')
+    list_display_links = ('logo_preview', partner_name)
     list_editable = ('order', 'is_active')
 
     @admin.display(description=_('logo'))

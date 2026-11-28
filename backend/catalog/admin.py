@@ -4,13 +4,15 @@ from django.utils.safestring import mark_safe
 from django.contrib import admin, messages
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
+from core.admin import translated
 from .forms import ColorChoiceField, DiscountForm
 from . import models
 
 
 @admin.register(models.Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'order', 'thumb')
+    list_display = (translated(models.Category, 'name'), 'slug', 'order', 'thumb')
+    search_fields = ('name', 'name_ka')
     list_editable = ('order',)
     readonly_fields = ('slug', 'image_display')
 
@@ -25,7 +27,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(models.Color)
 class ColorAdmin(admin.ModelAdmin):
-    list_display = ('name', 'hex', 'swatch')
+    list_display = (translated(models.Color, 'name'), 'hex', 'swatch')
+    search_fields = ('name', 'name_ka')
 
     @admin.display(description=_('Swatch'))
     def swatch(self, obj):
@@ -73,10 +76,10 @@ class CollectionItemInline(admin.TabularInline):
 
 @admin.register(models.Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'status', 'discount_percent', 'is_popular', 'is_active')
+    list_display = (translated(models.Product, 'name'), 'category', 'price', 'status', 'discount_percent', 'is_popular', 'is_active')
     list_editable = ('status', 'discount_percent', 'is_popular', 'is_active')
     list_filter = ('category', 'status', 'is_popular', 'is_active')
-    search_fields = ('name', 'description')
+    search_fields = ('name', 'name_ka', 'description', 'description_ka')
     readonly_fields = ('slug',)
     inlines = [ProductSizeInline, CollectionItemInline, ProductImageInline, ProductVideoInline]
 
