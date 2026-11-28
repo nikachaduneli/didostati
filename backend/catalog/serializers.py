@@ -55,13 +55,14 @@ class ProductListSerializer(TranslatedMixin, serializers.ModelSerializer):
     category_name = serializers.SerializerMethodField()
     final_price = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
     image = serializers.SerializerMethodField()
+    video = serializers.SerializerMethodField()
     colors = ColorSerializer(many=True, read_only=True)
     is_collection = serializers.SerializerMethodField()
 
     class Meta:
         model = models.Product
         fields = ('id', 'name', 'slug', 'category', 'category_name', 'price', 'discount_percent',
-                  'final_price', 'status', 'image', 'colors', 'is_popular', 'is_collection')
+                  'final_price', 'status', 'image', 'video', 'colors', 'is_popular', 'is_collection')
         translated = ('name',)
 
     def get_is_collection(self, obj):
@@ -73,6 +74,11 @@ class ProductListSerializer(TranslatedMixin, serializers.ModelSerializer):
     def get_image(self, obj):
         first = next(iter(self._all_images(obj)), None)
         return first.image.url if first else None
+
+    def get_video(self, obj):
+        """First video, played when the product card is hovered."""
+        first = next(iter(obj.videos.all()), None)  # uses prefetch
+        return first.video.url if first else None
 
     @staticmethod
     def _all_images(obj):

@@ -27,13 +27,19 @@ api(`/products/${route.params.slug}/`)
   })
   .catch(() => (missing.value = true))
 
-// Pictures tagged with the chosen colour come first; untagged ones are shown for every colour.
+// Videos first, then pictures. Ones tagged with the chosen colour are shown for it; untagged ones for every colour.
+const media = computed(() => [
+  ...(product.value?.videos || []).map((v) => ({ key: `v${v.id}`, kind: 'video', src: v.video, color: v.color })),
+  ...(product.value?.images || []).map((i) => ({ key: `i${i.id}`, kind: 'image', src: i.image, color: i.color })),
+])
 const gallery = computed(() => {
-  const imgs = product.value?.images || []
-  const mine = imgs.filter((i) => !color.value || i.color === null || i.color === color.value.id)
-  return mine.length ? mine : imgs
+  const all = media.value
+  const mine = all.filter((m) => !color.value || m.color === null || m.color === color.value.id)
+  return mine.length ? mine : all
 })
-const shown = computed(() => gallery.value[active.value]?.image || product.value?.image)
+const current = computed(() => gallery.value[active.value] || (product.value?.image ? { kind: 'image', src: product.value.image } : null))
+// The blurred backdrop needs a picture; while a video plays, keep the product's main picture behind it.
+const glow = computed(() => (current.value?.kind === 'image' ? current.value.src : product.value?.image))
 const soon = computed(() => product.value?.status === 'coming_soon')
 
 // Price of the chosen size (sizes without their own price inherit the product's).
@@ -78,9 +84,10 @@ function add(go) {
     <div>
       <div class="stage">
       <!-- Faint, heavily blurred copy of the picture: tints the area behind it with the picture's colours. -->
-      <Transition name="glow"><img v-if="shown" :key="shown" :src="shown" class="glow" alt="" aria-hidden="true" /></Transition>
+      <Transition name="glow"><img v-if="glow" :key="glow" :src="glow" class="glow" alt="" aria-hidden="true" /></Transition>
       <div class="main" tabindex="0" @keydown.left="go(active - 1)" @keydown.right="go(active + 1)" @touchstart.passive="touchStart" @touchend="touchEnd">
-        <img v-if="shown" :src="shown" :alt="product.name" />
+        <video v-if="current?.kind === 'video'" :key="current.key" :src="current.src" controls playsinline autoplay muted loop preload="metadata"></video>
+        <img v-else-if="current" :src="current.src" :alt="product.name" />
         <span v-if="soon" class="soon">{{ t('Coming soon') }}</span>
         <template v-if="gallery.length > 1">
           <button type="button" class="nav prev" :aria-label="t('Previous image')" @click="go(active - 1)">‹</button>
@@ -90,7 +97,10 @@ function add(go) {
       </div>
       </div>
       <div v-if="gallery.length > 1" class="thumbs">
-        <img v-for="(g, i) in gallery" :key="g.id" :src="g.image" :class="{ on: i === active }" :alt="`${product.name} ${i + 1}`" @click="active = i" />
+        <button v-for="(g, i) in gallery" :key="g.key" type="button" class="thumb" :class="{ on: i === active, vid: g.kind === 'video' }" :aria-label="g.kind === 'video' ? t('Video') : `${product.name} ${i + 1}`" @click="active = i">
+          <video v-if="g.kind === 'video'" :src="`${g.src}#t=0.1`" muted playsinline preload="metadata"></video>
+          <img v-else :src="g.src" alt="" />
+        </button>
       </div>
     </div>
     <div>
@@ -145,7 +155,8 @@ function add(go) {
 .glow-enter-from, .glow-leave-to { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .glow-enter-active, .glow-leave-active { transition: none; } }
 .main { position: relative; aspect-ratio: 1; background: var(--plate); border-radius: var(--radius); overflow: hidden; }
-.main img { width: 100%; height: 100%; object-fit: cover; }
+.main img, .main video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.main video { object-fit: contain; background: #000; }
 .soon { position: absolute; top: 26px; left: -50px; transform: rotate(-45deg); width: 210px; text-align: center; background: var(--ribbon); color: var(--on-wine); border-block: 2px solid var(--gold-light); box-shadow: 0 2px 8px rgba(43, 26, 33, .3); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 0; pointer-events: none; }
 .soon-note { margin: 0 0 24px; padding: 14px 18px; border-left: 3px solid var(--gold); }
 .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 253, 252, .9); color: var(--wine); font-size: 1.6rem; line-height: 1; padding: 0 0 3px; cursor: pointer; }
@@ -153,8 +164,11 @@ function add(go) {
 .prev { left: 10px; } .next { right: 10px; }
 .count { position: absolute; bottom: 10px; right: 10px; background: rgba(43, 26, 33, .7); color: #fff; font-size: .8rem; padding: 2px 10px; border-radius: var(--radius); font-variant-numeric: tabular-nums; }
 .thumbs { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-.thumbs img { width: 70px; height: 70px; object-fit: cover; border-radius: var(--radius); cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; }
-.thumbs img.on { outline-color: var(--gold); }
+.thumb { position: relative; width: 70px; height: 70px; padding: 0; border: 0; background: var(--plate); border-radius: var(--radius); cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; overflow: hidden; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.thumb.on { outline-color: var(--gold); }
+.thumb:focus-visible { outline-color: var(--wine); }
+.thumb.vid::after { content: '▶'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.1rem; background: rgba(43, 26, 33, .35); }
 h1 { font-size: 3rem; margin-bottom: .3em; }
 .big { font-size: 1.6rem; margin: 0 0 20px; }
 .off { background: var(--gold-light); color: var(--wine-deep); font-size: .85rem; font-weight: 600; padding: 2px 8px; border-radius: var(--radius); vertical-align: middle; }
@@ -172,7 +186,7 @@ h1 { font-size: 3rem; margin-bottom: .3em; }
   h1 { font-size: 2.2rem; }
   .big { font-size: 1.4rem; }
   .thumbs { flex-wrap: nowrap; overflow-x: auto; }
-  .thumbs img { flex: none; width: 60px; height: 60px; }
+  .thumb { flex: none; width: 60px; height: 60px; }
   .swatches button { width: 40px; height: 40px; }
   .actions .btn { flex: 1 1 100%; text-align: center; }
 }

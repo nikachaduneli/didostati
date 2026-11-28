@@ -26,7 +26,7 @@ def price_lines(raw_lines):
     products = Product.objects.filter(
         is_active=True, pk__in=[l['product'] for l in raw_lines]
     ).exclude(status=Product.COMING_SOON).prefetch_related(
-        'images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
+        'images', 'videos', 'colors', 'sizes', 'bundle_items__product__images', 'bundle_items__product__videos',
         'bundle_items__product__colors', 'bundle_items__product__category')
     by_id = {p.pk: p for p in products}
     lines, total = [], 0

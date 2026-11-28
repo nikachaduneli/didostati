@@ -22,7 +22,8 @@ class ProductList(CachedResponseMixin, generics.ListAPIView):
     def get_queryset(self):
         qs = models.Product.objects.filter(is_active=True).select_related('category') \
             .prefetch_related('images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
-                          'bundle_items__product__colors', 'bundle_items__product__category')
+                          'bundle_items__product__videos', 'bundle_items__product__colors',
+                          'bundle_items__product__category')
         q = self.request.query_params
         if q.get('category'):
             qs = qs.filter(category__slug=q['category'])
@@ -55,4 +56,5 @@ class ProductDetail(CachedResponseMixin, generics.RetrieveAPIView):
     lookup_field = 'slug'
     queryset = models.Product.objects.filter(is_active=True).select_related('category') \
         .prefetch_related('images', 'videos', 'colors', 'sizes', 'bundle_items__product__images',
-                          'bundle_items__product__colors', 'bundle_items__product__category')
+                          'bundle_items__product__videos', 'bundle_items__product__colors',
+                          'bundle_items__product__category')
