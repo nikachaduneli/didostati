@@ -1,6 +1,6 @@
 <script setup>
 import { t } from '../i18n'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api'
 import ProductCard from '../components/ProductCard.vue'
@@ -22,6 +22,10 @@ const page = computed(() => Number(route.query.page) || 1)
 const slug = computed(() => route.params.slug || route.query.category || '')
 const current = computed(() => categories.value.find((c) => c.slug === slug.value))
 const pages = computed(() => Math.ceil(data.value.count / 12))
+// On phones the filters fold away behind a button; the count says how many are in use.
+const showFilters = ref(false)
+const activeFilters = computed(() =>
+  [route.query.search, route.query.min_price, route.query.max_price, route.query.on_sale, route.query.ordering, slug.value].filter(Boolean).length)
 
 api('/categories/').then((d) => (categories.value = d))
 
@@ -38,6 +42,7 @@ async function load() {
 load()
 
 function apply(p = 1) {
+  showFilters.value = false
   router.push({
     path: route.path,
     query: { ...f, on_sale: f.on_sale ? 1 : '', ordering: f.ordering === 'newest' ? '' : f.ordering,
@@ -46,14 +51,38 @@ function apply(p = 1) {
 }
 watch(() => route.fullPath, load)
 watch(current, (c) => c && (document.title = `${c.name} · Didostati`))
+
+// A long collection description shows its first four lines; "Show more" opens the rest.
+const desc = ref(null)
+const descOpen = ref(false)
+const descLong = ref(false)
+function measure() {
+  const el = desc.value
+  descLong.value = !!el && el.scrollHeight > el.clientHeight + 1
+}
+watch(() => current.value?.description, () => nextTick(measure))
+watch(desc, (el) => {
+  if (!el) return
+  measure()
+  // pictures inside the text change its height once they load
+  el.querySelectorAll('img').forEach((i) => i.addEventListener('load', measure, { once: true }))
+})
 </script>
 
 <template>
   <h1>{{ current ? current.name : f.search ? t('Results for “{q}”', { q: f.search }) : t('All products') }}</h1>
-  <div v-if="current?.description" class="muted rich" v-html="current.description"></div>
+  <template v-if="current?.description">
+    <div ref="desc" class="muted rich desc" :class="{ open: descOpen, cut: descLong && !descOpen }" v-html="current.description"></div>
+    <button v-if="descLong || descOpen" type="button" class="link more" :aria-expanded="descOpen" @click="descOpen = !descOpen">
+      {{ descOpen ? t('Show less') : t('Show more') }}
+    </button>
+  </template>
 
   <div class="layout">
-    <aside class="card">
+    <button type="button" class="btn ghost toggle" :aria-expanded="showFilters" aria-controls="filters" @click="showFilters = !showFilters">
+      {{ showFilters ? t('Hide filters') : t('Filters') }}<span v-if="activeFilters && !showFilters" class="n">{{ activeFilters }}</span>
+    </button>
+    <aside id="filters" class="card" :class="{ open: showFilters }">
       <form @submit.prevent="apply()">
         <div class="field">
           <label for="s">{{ t('Search') }}</label>
@@ -101,14 +130,28 @@ watch(current, (c) => c && (document.title = `${c.name} · Didostati`))
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: start; margin-top: 18px; }
+/* four lines of the description (line-height 1.7), fading out when there is more */
+.desc { max-height: calc(1.7em * 4); overflow: hidden; }
+.desc > :deep(:first-child) { margin-top: 0; }
+.desc.cut { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.desc.open { max-height: none; }
+.more { display: inline-block; margin-top: 6px; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 18px; }
 aside { position: sticky; top: 96px; }
 .cats { display: flex; flex-direction: column; gap: 2px; }
 .cats a { padding: 5px 10px; border-left: 2px solid transparent; color: var(--muted); }
 .cats a:hover { color: var(--ink); }
 .cats a.on { border-color: var(--gold); color: var(--wine); font-weight: 600; }
 .pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 30px; }
-@media (max-width: 800px) { .layout { grid-template-columns: 1fr; gap: 18px; } aside { position: static; } }
+.layout > * { min-width: 0; }
+.toggle { display: none; }
+.toggle .n { display: inline-block; min-width: 22px; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--gold-light); color: var(--wine-deep); font-size: .8rem; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .toggle { display: block; width: 100%; }
+  aside { position: static; display: none; }
+  aside.open { display: block; }
+}
 @media (max-width: 600px) {
   .cats { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .cats a { white-space: nowrap; border: 1px solid var(--field-line); border-radius: var(--radius); padding: 6px 14px; }

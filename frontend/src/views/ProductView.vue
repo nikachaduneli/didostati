@@ -106,7 +106,7 @@ function add(go) {
     <div>
       <RouterLink :to="`/category/${product.category}`" class="muted">{{ product.category_name }}</RouterLink>
       <h1>{{ product.name }}</h1>
-      <div class="desc" v-html="product.description"/>
+      <div class="desc rich" v-html="product.description"/>
 
       <div v-if="product.items?.length" class="includes card">
         <strong>{{ t('This collection includes:') }}</strong>

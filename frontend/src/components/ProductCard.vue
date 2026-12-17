@@ -54,11 +54,5 @@ h3 { font-size: 1.3rem; margin: 0 0 6px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dots { display: flex; gap: 5px; }
 .dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(43, 26, 33, .2); display: block; }
-@media (max-width: 600px) {
-  h3 { font-size: 1.1rem; }
-  .tag { top: 6px; left: 6px; font-size: .72rem; }
-  .ribbon { top: 11px; left: -34px; width: 124px; font-size: .58rem; padding: 3px 0; }
-  .row { flex-wrap: wrap; gap: 4px; }
-}
 @media (prefers-reduced-motion: reduce) { .pic img, .pic video { transition: none; } }
 </style>
