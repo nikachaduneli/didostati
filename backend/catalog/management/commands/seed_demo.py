@@ -202,9 +202,10 @@ class Command(BaseCommand):
                 for n, ka, hx in COLORS]
 
     def seed_catalog(self, colors):
-        """Returns [[Product, ...] per category]; skipped when categories already exist."""
+        """Returns [[Product, ...] per category], or None when categories already exist: that catalog is the
+        shop's own, not the demo's, so the demo collections (which point into the demo catalog) are skipped."""
         if models.Category.objects.exists():
-            return [list(c.products.order_by('id')) for c in models.Category.objects.order_by('order')]
+            return None
         rnd = random.Random(7)
         tones = ['#c8553d', '#588b8b', '#f28f3b', '#6d597a']
         result = []
